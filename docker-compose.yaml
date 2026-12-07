@@ -1,0 +1,11 @@
+services:
+  copart-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: Copart answers your own connection, so you need no proxy.
+      # Set one only if your own IP ever gets refused.
+      # - COPART_PROXY=http://user:pass@host:port
